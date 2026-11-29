@@ -211,6 +211,7 @@ section{padding-block:56px}
 .note{font-size:13px;color:var(--ink-3)}
 .sim-help{display:grid;gap:4px;text-align:center}
 .sim-help b{color:var(--ink-2)}
+.sim-help .s{display:inline-block}  /* 폰에선 문장 단위로만 줄바꿈 */
 .dark{background:var(--night);color:var(--night-text)}
 .tint{background:var(--ground-2)}
 .sub-title{font-size:20px;font-weight:700;margin:48px 0 16px}
@@ -643,7 +644,7 @@ body{font-size:17px;line-height:1.7}
         <iframe class="sim-frame" id="sim-frame" src="simulator.html?v=20261123" title="방음부스 미리보기" loading="lazy" allow="clipboard-write"></iframe>
         <!-- 사용법은 시뮬레이터 화면 안에 폰·PC 맞춰 이미 떠서 한 줄만 -->
         <div class="note sim-help">
-          <p>마감재는 많이 쓰는 것만 골라 두었어요. 실제 크기·금액은 실측 후 확정돼요.</p>
+          <p><span class="s">마감재는 많이 쓰는 것만 골라 두었어요.</span> <span class="s">더 다양한 마감재는 실측 때 확인할 수 있어요.</span> <span class="s">실제 크기·금액은 실측 후 확정돼요.</span></p>
         </div>
       </div>
     </div>

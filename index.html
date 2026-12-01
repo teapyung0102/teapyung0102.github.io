@@ -134,7 +134,7 @@
      "name": "월세·전세집인데 나갈 때 원상복구가 되나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 벽·천장에 피스 구멍을 거의 남기지 않고, 바닥은 40mm 띄워서 짓는 데다 고무 밑에 10mm 아트보드를 대서 방 바닥재를 상하게 하지 않아요. 철거하고 나면 바닥이 그대로예요. 원래 있던 천장 등 전선도 감아서 정리해 두고 필요한 선만 빼서 쓰기 때문에, 나갈 때 원래대로 되돌리기 쉬워요."
+      "text": "네. 벽·천장에 피스 구멍을 거의 남기지 않고, 바닥도 방 바닥재가 상하지 않게 띄워서 지어요. 철거하고 나면 바닥이 그대로예요. 원래 있던 천장 등 전선도 감아서 정리해 두고 필요한 선만 빼서 쓰기 때문에, 나갈 때 원래대로 되돌리기 쉬워요."
      }
     },
     {
@@ -364,7 +364,6 @@ section{padding-block:56px}
 .fl-lead{font-size:16px;line-height:1.7;color:var(--night-sub)}
 .fl-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .fl-pts li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px;line-height:1.6;color:var(--night-sub)}
-.fl-pts .nw{white-space:nowrap}
 .fl-pts b{padding:1px 10px;border-radius:999px;background:var(--dawn);color:var(--night);font-size:13px;font-weight:700;white-space:nowrap}
 @media (min-width:860px){.floor-hl{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:32px;padding:28px 32px}}
 .diff .diff-link{display:inline-block;margin:-8px 20px 20px;font-size:14px;font-weight:600;color:var(--dawn)}
@@ -705,46 +704,35 @@ body{font-size:17px;line-height:1.7}
         <h2>보이지 않는 곳까지<br>다르게 짓습니다</h2>
         <p>차이는 바닥 밑, 벽 속, 마감 한 줄에서 납니다.</p>
       </div>
-      <!-- 바닥 띄움 시공 강조 (2026-12-01 사장님: 바닥 하자·곰팡이·진동에 강한 점을 강점으로). 예전 01·02(바닥 띄움·자국 없음)를 합침 -->
+      <!-- 바닥 띄움 강조 (2026-12-01 사장님): 손님이 '방진·곰팡이에 강하겠구나' 정도만 알면 됨. 자재·두께·층 순서는 쓰지 않기(다른 업체가 따라 할 수 있어서) -->
       <div class="floor-hl">
         <div class="fl-fig">
-          <svg viewBox="0 18 380 148" role="img" aria-label="바닥 단면: 위에서부터 강화마루, 합판, 흡음재, 진동방지 고무 30mm, 아트보드 10mm, 방 바닥. 고무와 아트보드로 40mm 띄움">
+          <svg viewBox="0 22 380 104" role="img" aria-label="바닥 그림: 부스 바닥을 진동방지 고무로 띄우고, 그 아래로 공기가 통함">
             <defs>
               <pattern id="flHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5E6278" stroke-width="2"/></pattern>
-              <pattern id="flWool" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q3.5 0 7 5 T14 5" fill="none" stroke="#8A8FA3" stroke-width="1.2"/></pattern>
             </defs>
-            <rect x="60" y="28" width="160" height="12" rx="2" fill="#C9A878"/>
-            <path d="M100 28v12M152 28v12M190 28v12" stroke="#A8895F" stroke-width="1"/>
-            <rect x="60" y="40" width="160" height="8" fill="#B49B78"/>
-            <rect x="60" y="48" width="160" height="8" fill="#A38C6B"/>
-            <rect x="60" y="56" width="160" height="42" fill="#3A3E54" stroke="#6A6F88" stroke-width="1.5"/>
-            <rect x="61" y="57" width="158" height="40" fill="url(#flWool)"/>
-            <g fill="#E08A4A"><rect x="66" y="98" width="18" height="30" rx="3"/><rect x="131" y="98" width="18" height="30" rx="3"/><rect x="196" y="98" width="18" height="30" rx="3"/></g>
-            <g fill="#D6C9B8"><rect x="62" y="128" width="26" height="10" rx="1.5"/><rect x="127" y="128" width="26" height="10" rx="1.5"/><rect x="192" y="128" width="26" height="10" rx="1.5"/></g>
-            <text x="107.5" y="121" text-anchor="middle" font-size="11" fill="#8A8FA3">공기</text>
-            <text x="172.5" y="121" text-anchor="middle" font-size="11" fill="#8A8FA3">공기</text>
-            <rect x="52" y="138" width="176" height="20" fill="url(#flHatch)" stroke="#5E6278"/>
-            <g stroke="#6A6F88" stroke-width="1"><path d="M220 34h12M220 48h12M220 77h12M214 113h18M218 133h14M228 150h4"/></g>
-            <g font-size="12.5" fill="#C9C4BA">
-              <text x="236" y="38">강화마루</text>
-              <text x="236" y="52">합판</text>
-              <text x="236" y="81">흡음재</text>
-              <text x="236" y="117" fill="#F5F1EA" font-weight="700">진동방지 고무 30mm</text>
-              <text x="236" y="137">아트보드 10mm</text>
-              <text x="236" y="154">방 바닥</text>
+            <rect x="60" y="32" width="160" height="36" rx="3" fill="#C9A878"/>
+            <path d="M100 32v36M152 32v36M190 32v36" stroke="#A8895F" stroke-width="1"/>
+            <g fill="#E08A4A"><rect x="66" y="68" width="18" height="30" rx="3"/><rect x="131" y="68" width="18" height="30" rx="3"/><rect x="196" y="68" width="18" height="30" rx="3"/></g>
+            <g font-size="11" fill="#8A8FA3" text-anchor="middle"><text x="107.5" y="87">공기</text><text x="172.5" y="87">공기</text></g>
+            <rect x="52" y="98" width="176" height="20" fill="url(#flHatch)" stroke="#5E6278"/>
+            <g stroke="#6A6F88" stroke-width="1"><path d="M220 50h12M214 83h18M228 108h4"/></g>
+            <g font-size="13" fill="#C9C4BA">
+              <text x="236" y="54">부스 바닥</text>
+              <text x="236" y="87" fill="#F5F1EA" font-weight="700">진동방지 고무</text>
+              <text x="236" y="112">방 바닥</text>
             </g>
-            <path d="M48 98v40M45 98h6M45 138h6" stroke="#E08A4A" stroke-width="1.5"/>
-            <g text-anchor="end" fill="#E08A4A" font-weight="800"><text x="40" y="117" font-size="13">40mm</text><text x="40" y="132" font-size="11">띄움</text></g>
+            <path d="M48 68v30M45 68h6M45 98h6" stroke="#E08A4A" stroke-width="1.5"/>
+            <text x="40" y="87" text-anchor="end" font-size="12" font-weight="800" fill="#E08A4A">띄움</text>
           </svg>
         </div>
         <div class="fl-txt">
           <span class="fl-badge">새벽방음의 바닥</span>
-          <h3>바닥에서 <b>40mm</b> 띄워 짓습니다</h3>
-          <p class="fl-lead">방 바닥에 바로 깔지 않고, 아트보드 10mm와 진동방지 고무 30mm로 40mm 띄워 바닥을 만들어요.</p>
+          <h3>바닥을 <b>띄워서</b> 짓습니다</h3>
+          <p class="fl-lead">방 바닥에 바로 깔지 않고, 진동방지 고무로 바닥을 띄워서 만들어요.</p>
           <ul class="fl-pts">
-            <li><b>진동</b><span>30mm 진동방지 고무가 받쳐 줘서 바닥으로 오가는 진동이 덜 전해져요.</span></li>
-            <li><b>곰팡이</b><span>방 바닥과 사이로 공기가 통해 습기가 고이지 않아요.</span></li>
-            <li><b>바닥 보호</b><span>고무 밑에 10mm 아트보드를 대서 방 바닥재에 <span class="nw">자국·변색이</span> 남지 않아요.</span></li>
+            <li><b>방진</b><span>진동방지 고무가 받쳐 줘서 바닥으로 오가는 진동을 줄여 줘요.</span></li>
+            <li><b>곰팡이·습기</b><span>바닥 밑으로 공기가 통해 곰팡이와 습기 걱정이 적어요.</span></li>
           </ul>
         </div>
       </div>
@@ -850,7 +838,7 @@ body{font-size:17px;line-height:1.7}
         <details class="faq">
           <summary><span class="q">Q</span>월세·전세집인데 나갈 때 원상복구가 되나요?</summary>
           <div class="faq-a">
-            <p>네. 벽·천장에 피스 구멍을 거의 남기지 않고, 바닥은 40mm 띄워서 짓는 데다 <strong>고무 밑에 10mm 아트보드를 대서 방 바닥재를 상하게 하지 않아요.</strong> 철거하고 나면 바닥이 그대로예요.</p>
+            <p>네. 벽·천장에 피스 구멍을 거의 남기지 않고, <strong>바닥도 방 바닥재가 상하지 않게 띄워서 지어요.</strong> 철거하고 나면 바닥이 그대로예요.</p>
             <p>원래 있던 천장 등 전선도 감아서 정리해 두고 필요한 선만 빼서 쓰기 때문에, 나갈 때 원래대로 되돌리기 쉬워요.</p>
           </div>
         </details>

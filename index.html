@@ -355,12 +355,23 @@ section{padding-block:56px}
 .diff h3{font-size:17px;color:var(--night-text)}
 .diff p{padding:0 20px 20px;font-size:15px;line-height:1.75;color:var(--night-sub)}
 .diff-more{margin-top:20px;font-size:14px;color:var(--night-sub)}
+/* 바닥 띄움 강조 칸: 단면 그림 + 강점 3줄 (폰은 위아래, PC는 좌우) */
+.floor-hl{display:grid;gap:18px;margin-bottom:12px;padding:22px 20px;border:1px solid var(--dawn);border-radius:16px;background:var(--night-2);text-align:left}
+.fl-fig svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.fl-badge{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--dawn)}
+.floor-hl h3{margin:6px 0 8px;font-size:clamp(21px,3vw,26px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--night-text)}
+.floor-hl h3 b{color:var(--dawn)}
+.fl-lead{font-size:16px;line-height:1.7;color:var(--night-sub)}
+.fl-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.fl-pts li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px;line-height:1.6;color:var(--night-sub)}
+.fl-pts b{padding:1px 10px;border-radius:999px;background:var(--dawn);color:var(--night);font-size:13px;font-weight:700;white-space:nowrap}
+@media (min-width:860px){.floor-hl{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:32px;padding:28px 32px}}
 .diff .diff-link{display:inline-block;margin:-8px 20px 20px;font-size:14px;font-weight:600;color:var(--dawn)}
 .faq-a a.more{font-size:14px;font-weight:600;color:var(--dawn-ink)}
 footer .flinks a{text-decoration:underline;text-underline-offset:3px}
 .diff-more a{color:var(--dawn);font-weight:600}
 @media (min-width:720px){.diffs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* 5칸이라 마지막 줄이 비지 않게: 2열이면 마지막 칸을 가로 가득, 3열이면 아래 2칸을 가운데로 */
+/* 칸 수가 홀수면 2열에선 마지막 칸을 가로 가득, 3열(6칸 격자)에선 4번째가 끝에서 두 번째면 아래 줄을 가운데로 */
 @media (min-width:720px) and (max-width:999px){.diff:last-child:nth-child(odd){grid-column:1/-1}}
 @media (min-width:1000px){.diffs{grid-template-columns:repeat(6,minmax(0,1fr))}.diff{grid-column:span 2}.diff:nth-child(4):nth-last-child(2){grid-column:2/span 2}}
 .faq + .faq{margin-top:10px}
@@ -693,9 +704,50 @@ body{font-size:17px;line-height:1.7}
         <h2>보이지 않는 곳까지<br>다르게 짓습니다</h2>
         <p>차이는 바닥 밑, 벽 속, 마감 한 줄에서 납니다.</p>
       </div>
+      <!-- 바닥 띄움 시공 강조 (2026-12-01 사장님: 바닥 하자·곰팡이·진동에 강한 점을 강점으로). 예전 01·02(바닥 띄움·자국 없음)를 합침 -->
+      <div class="floor-hl">
+        <div class="fl-fig">
+          <svg viewBox="0 18 360 146" role="img" aria-label="바닥 단면: 강화마루, 바닥판 2겹, 흡음재, 진동방지 고무 위 40mm 띄움, 방 바닥">
+            <defs>
+              <pattern id="flHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5E6278" stroke-width="2"/></pattern>
+              <pattern id="flWool" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q3.5 0 7 5 T14 5" fill="none" stroke="#8A8FA3" stroke-width="1.2"/></pattern>
+            </defs>
+            <rect x="16" y="28" width="176" height="12" rx="2" fill="#C9A878"/>
+            <path d="M60 28v12M118 28v12M160 28v12" stroke="#A8895F" stroke-width="1"/>
+            <rect x="16" y="40" width="176" height="8" fill="#B49B78"/>
+            <rect x="16" y="48" width="176" height="8" fill="#A38C6B"/>
+            <rect x="16" y="56" width="176" height="42" fill="#3A3E54" stroke="#6A6F88" stroke-width="1.5"/>
+            <rect x="17" y="57" width="174" height="40" fill="url(#flWool)"/>
+            <rect x="22" y="98" width="20" height="36" rx="3" fill="#E08A4A"/>
+            <rect x="94" y="98" width="20" height="36" rx="3" fill="#E08A4A"/>
+            <rect x="166" y="98" width="20" height="36" rx="3" fill="#E08A4A"/>
+            <text x="68" y="120" text-anchor="middle" font-size="11" fill="#8A8FA3">공기</text>
+            <text x="140" y="120" text-anchor="middle" font-size="11" fill="#8A8FA3">공기</text>
+            <rect x="8" y="134" width="192" height="22" fill="url(#flHatch)" stroke="#5E6278"/>
+            <g stroke="#6A6F88" stroke-width="1"><path d="M192 34h12M192 48h12M192 77h12M186 112h18M200 145h4"/></g>
+            <g font-size="12.5" fill="#C9C4BA">
+              <text x="210" y="38">강화마루</text>
+              <text x="210" y="52">바닥판 2겹</text>
+              <text x="210" y="81">흡음재</text>
+              <text x="210" y="110" fill="#F5F1EA" font-weight="700">진동방지 고무</text>
+              <text x="210" y="149">방 바닥</text>
+            </g>
+            <text x="210" y="127" font-size="13" font-weight="800" fill="#E08A4A">40mm 띄움</text>
+            <path d="M4 98v36M1 98h6M1 134h6" stroke="#E08A4A" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="fl-txt">
+          <span class="fl-badge">새벽방음의 바닥</span>
+          <h3>바닥에서 <b>40mm</b> 띄워 짓습니다</h3>
+          <p class="fl-lead">방 바닥에 바로 깔지 않고, 진동방지 고무 위에 40mm 띄워 바닥을 만들어요.</p>
+          <ul class="fl-pts">
+            <li><b>진동</b><span>고무가 받쳐 줘서 바닥으로 오가는 진동이 덜 전해져요.</span></li>
+            <li><b>곰팡이</b><span>방 바닥과 사이로 공기가 통해 습기가 고이지 않아요.</span></li>
+            <li><b>바닥 보호</b><span>고무 밑에 보강재를 한 겹 더 대서 방 바닥에 자국·변색이 남지 않아요.</span></li>
+          </ul>
+        </div>
+      </div>
       <ul class="diffs">
-        <li class="diff"><details><summary><h3>바닥을 띄워서 짓습니다</h3></summary><p>고무 → 흡음재 → 바닥판, 3단으로 바닥을 띄워요. 아래층으로 가는 울림을 줄이고, 방 바닥과 사이에 공기가 통해 곰팡이와 바닥 변색을 막아요.</p></details></li>
-        <li class="diff"><details><summary><h3>바닥에 자국을 남기지 않아요</h3></summary><p>고무가 바닥에 바로 닿으면 물이 들 수 있어서 보강재를 한 겹 더 대요. 철거하거나 이사 갈 때도 바닥이 그대로라 월세·전세집도 안심이에요.</p></details></li>
         <li class="diff"><details><summary><h3>카펫 대신 본드 없는 강화마루</h3></summary><p>카펫은 시간이 지나면 냄새가 배고 청소가 어려워요. 일반 가정집보다 두꺼운 강화마루를 접착제 없이 깔아서 냄새가 적고, 옮길 때 다시 쓸 수 있어요.</p></details></li>
         <li class="diff"><details><summary><h3>옮기고, 늘리고, 더할 수 있어요</h3></summary><p>이사할 때 해체해서 새 집에 다시 지어요. 옮기면서 크기를 늘리거나, 다 쓰던 부스에 창문만 더 다는 것도 할 수 있어요.</p><a class="diff-link" href="move/">이전·증축·철거 자세히 보기 →</a></details></li>
         <li class="diff"><details><summary><h3>음악PD가 처음부터 끝까지</h3></summary><p>상담·실측·도면·시공부터 A/S까지 대표가 직접 전담해요. 소리가 어디로 새는지, 부스 안에서 소리가 어떻게 들려야 하는지 아는 사람이 실리콘 한 줄까지 마무리합니다.</p></details></li>

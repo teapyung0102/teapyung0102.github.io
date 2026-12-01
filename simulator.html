@@ -302,6 +302,14 @@
   .perfbar .pcount,#perf-tap,#perf-clear{display:none}
   .perfnote{margin:0;font-size:12px;line-height:1.55;color:var(--text-secondary);background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:.55rem .7rem;word-break:keep-all;text-wrap:pretty}
   .perfnote b{color:var(--text-primary)}
+  .bandbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:12px 0 10px;font-size:12px;color:var(--text-secondary)}
+  .bandbar .btitle{font-weight:600;color:var(--text-primary)}
+  .bandbar .bseg{display:inline-flex;border:0.5px solid var(--border-strong);border-radius:7px;overflow:hidden}
+  .bandbar .bseg[hidden]{display:none}
+  .bandbar .bseg button{font-family:var(--sans);font-size:11px;padding:5px 10px;border:0;background:var(--surface);color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+  .bandbar .bseg button + button{border-left:0.5px solid var(--border)}
+  .bandbar .bseg button.on{background:var(--text-primary);color:var(--surface);font-weight:600}
+  .bandbar #band-label{flex:1 1 100%;line-height:1.45;word-break:keep-all;text-wrap:pretty}
   .page{padding-block:.8rem 1rem}
   /* 한 줄에 두 개씩 */
   .readout{grid-template-columns:1fr 1fr;gap:6px 12px;padding:.6rem .75rem}
@@ -387,7 +395,13 @@
       <div class="prow"><span class="plabel">아트보드</span><div class="dots" id="sw-wall" role="group" aria-label="아트보드 색상"></div></div>
       <div class="prow"><span class="plabel">마루</span><div class="dots" id="sw-floor" role="group" aria-label="마루 색상"></div></div>
       <div class="prow"><span class="plabel">몰딩</span><div class="dots" id="sw-molding" role="group" aria-label="몰딩 색상"></div></div>
-      <div class="prow"><span class="plabel">타공판</span><div class="dots" id="sw-perf" role="group" aria-label="타공판 색상"></div></div>
+      <div class="prow"><span class="plabel">타공판·띠</span><div class="dots" id="sw-perf" role="group" aria-label="타공판·가로 띠 색상"></div></div>
+    </div>
+    <div class="bandbar">
+      <span class="btitle">라인형 가로 띠</span>
+      <span class="bseg" id="band-on"><button type="button" data-v="on" class="on">넣기</button><button type="button" data-v="off">빼기</button></span>
+      <span class="bseg" id="band-pos" hidden><button type="button" data-v="low" class="on">아래로</button><button type="button" data-v="high">위로</button></span>
+      <span id="band-label"></span>
     </div>
     <div class="perfbar">
         <span class="pcount">타공판
@@ -642,6 +656,8 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
   var active = { wall:0, floor:0, molding:0, perf:0 };
   var perfSlots = [];   // placed {face, col}
   var perfMax = 0;      // 고객이 넣은 타공판 장수 (타공판은 옵션: 기본 0장)
+  var BAND_ALL = ['back','left','right','front'];
+  var bandFaces = BAND_ALL.slice();   // 라인형 가로 띠 — 기본 디자인(추가금 없음, 2026-11-29 사장님 시뮬레이터와 같게): 처음엔 모든 벽에 두른다
   var tapPlace = true;  // 3D를 탭해서 배치. 고객에게 보여줄 땐 꺼두면 안전
   // 문은 여러 개 둘 수 있다. door 는 문 탭에서 지금 고치고 있는 문.
   var doors = [ { face:'front', pos:null, w:805, h:1800, hinge:'r' } ];   // pos=null 이면 오른쪽 끝 · 문틀 높이 1800 고정
@@ -743,7 +759,18 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
     return FELTN;
   }
   var FELT_MM = 150, MOLD_MM = 40;
-  var MODULE_MM = 600, SLAT_TILE_MM = 165, PERF_LIMIT = 40;
+  var MODULE_MM = 600, SLAT_TILE_MM = 3*600/19, PERF_LIMIT = 40;   // 라인형: 600 한 칸에 19줄 (텍스처 한 장에 3줄)
+  var BAND_LINES = 13, BAND_MM = BAND_LINES*600/19;   // 가로 띠: 라인 13줄 ≈ 411mm (한 줄 31.6) — 내경 2000이면 위아래 약 795씩, 아트보드 2400 한 장에서 세 조각
+  // 띠 위치: 아트보드 600×2400을 남김없이 쓰도록 짧은 쪽 높이를 정해 둔다 (몰딩 4전이 자를 때 오차를 가림)
+  //  2000: 위아래 약 795 (한 장에서 3조각) — 가운데
+  //  2200: 짧은 쪽 590 (4조각) + 긴 쪽 1200 (2조각)
+  //  2400: 짧은 쪽 795 (3조각) + 긴 쪽 1195 (2조각)
+  var BAND_SHORT = { 2200:590, 2400:795 };
+  var bandPos = 'low';   // 2200·2400에서 띠를 아래로(low) 또는 위로(high)
+  function bandRange(d){                                 // 바닥에서 띠 아래끝·위끝 (mm)
+    var s0 = BAND_SHORT[d.ih], lo = s0 == null ? (d.ih - BAND_MM)/2 : (bandPos === 'high' ? d.ih - s0 - BAND_MM : s0);
+    return { lo:lo, hi:lo + BAND_MM, fixed: s0 == null };
+  }
   var MIN_CUT = 1;           // 아무리 좁아도 재단해서 붙일 수 있게
   var FACE_KO = { back:'뒷벽', front:'앞벽', left:'좌측벽', right:'우측벽' };
 
@@ -929,34 +956,58 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
       });
     }
 
+    if (opts.band && imgs[opts.perfTex]){               // 라인형 가로 띠: 줄이 눕도록 돌려서 벽 가운데에 두른다
+      var bim = imgs[opts.perfTex], bT = opts.band.top*px, bH = opts.band.h*px, btw = SLAT_TILE_MM*px;
+      var segs = [[0, wMM]];
+      (opts.band.skip || []).forEach(function(k){             // 세로 타공판 칸은 건너뛴다
+        var nx = [];
+        segs.forEach(function(sg){
+          if (k[1] <= sg[0] || k[0] >= sg[1]){ nx.push(sg); return; }
+          if (k[0] > sg[0]) nx.push([sg[0], k[0]]);
+          if (k[1] < sg[1]) nx.push([k[1], sg[1]]);
+        });
+        segs = nx;
+      });
+      segs.forEach(function(sg){
+        var bx = sg[0]*px, bw = (sg[1] - sg[0])*px;
+        if (bw < 1) return;
+        g.save();
+        g.beginPath(); g.rect(bx, bT, bw, bH); g.clip();
+        g.transform(0, 1, 1, 0, bx, bT);                      // 그림의 가로(줄 사이) → 화면 세로
+        for (var u = 0; u < bH; u += btw) g.drawImage(bim, u, 0, btw, bw);
+        g.restore();
+        g.strokeStyle = 'rgba(0,0,0,0.30)'; g.lineWidth = Math.max(1, px*6);
+        g.strokeRect(bx, bT, bw, bH);
+      });
+    }
+
     if (opts.seams){
       var DLt = opts.doors || [], WLt = opts.wins || [];
       g.strokeStyle = 'rgba(0,0,0,0.17)';
       g.lineWidth = Math.max(1, c.width/wMM*5);
+      var bT = opts.band ? opts.band.top*px : -1, bB = opts.band ? (opts.band.top + opts.band.h)*px : -1;
+      function vseg(x, y0, y1){                              // 세로 이음매 — 가로 띠 자리는 건너뛴다 (띠는 한 장으로 이어짐)
+        var parts = opts.band ? [[y0, Math.min(y1, bT)], [Math.max(y0, bB), y1]] : [[y0, y1]];
+        parts.forEach(function(q){ if (q[1] - q[0] > 0.5){ g.beginPath(); g.moveTo(x, q[0]); g.lineTo(x, q[1]); g.stroke(); } });
+      }
       for (var s=600; s<wMM; s+=600){
         var smm = opts.seamEnd ? (wMM - s) : s;
         var inDoor = DLt.concat(WLt).some(function(D){ return smm > D.x && smm < D.x + D.w; });
         if (inDoor) continue;                                // 문 폭 안에는 600 이음매가 없다
-        var sx = smm/wMM*c.width;
-        g.beginPath(); g.moveTo(sx,0); g.lineTo(sx,c.height); g.stroke();
+        vseg(smm/wMM*c.width, 0, c.height);
       }
       DLt.forEach(function(D){                               // 문 위 판은 문 폭에 맞춰 재단
         var yT = (hMM - D.h)/hMM*c.height;
-        [D.x, D.x + D.w].forEach(function(mm){
-          var lx = mm/wMM*c.width;
-          g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx, yT); g.stroke();
-        });
+        [D.x, D.x + D.w].forEach(function(mm){ vseg(mm/wMM*c.width, 0, yT); });
       });
       WLt.forEach(function(D){                               // 창위판·창아래판도 창 폭에 맞춰 한 장씩
         var yT = (hMM - D.y0 - D.h)/hMM*c.height, yB = (hMM - D.y0)/hMM*c.height;
         [D.x, D.x + D.w].forEach(function(mm){
           var lx = mm/wMM*c.width;
-          g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx, yT); g.stroke();
-          g.beginPath(); g.moveTo(lx, yB); g.lineTo(lx, c.height); g.stroke();
+          vseg(lx, 0, yT); vseg(lx, yB, c.height);
         });
         for (var ws = 600; ws < D.w - 1; ws += 600){           // 창 아래 판은 600 씩 (600×1000)
-          var lx2 = (D.x + ws)/wMM*c.width;
-          g.beginPath(); g.moveTo(lx2, yB); g.lineTo(lx2, c.height); g.stroke();
+          vseg((D.x + ws)/wMM*c.width, yB, c.height);
         }
       });
     }
@@ -1684,6 +1735,20 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
 
   var FINE = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);  // 마우스로 보는 컴퓨터
   var TAP = FINE ? '클릭' : '터치';
+  function bandLabel(d){
+    if (!bandFaces.length) return '가로 띠 없이 아트보드만 둘러요 · 다시 넣으려면 «넣기»';
+    var r = bandRange(d);
+    return '라인형 ' + BAND_LINES + '줄(약 ' + Math.round(BAND_MM/10) + 'cm)을 모든 벽에 둘러요 · 바닥에서 약 '
+         + Math.round(r.lo/10) + '~' + Math.round(r.hi/10) + 'cm · 기본 디자인이라 추가금이 없어요';
+  }
+  function paintBand(d){
+    var on = bandFaces.length > 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#band-on button'), function(b){ b.classList.toggle('on', (b.dataset.v === 'on') === on); });
+    var bp = document.getElementById('band-pos');
+    bp.hidden = !on || bandRange(d).fixed;
+    Array.prototype.forEach.call(bp.querySelectorAll('button'), function(b){ b.classList.toggle('on', b.dataset.v === bandPos); });
+    document.getElementById('band-label').textContent = bandLabel(d);
+  }
   function perfLabel(){
     if (!perfSlots.length) return tapPlace
       ? '타공판은 옵션이에요 · 3D에서 벽을 ' + TAP + '하면 그 자리에 놓여요 (다시 ' + TAP + '하면 빠져요)'
@@ -1725,7 +1790,11 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
         tileAlpha: dark ? 0.22 : 0.55, tileBlend: dark ? 'lighten' : 'multiply',
         seams:true, seamEnd:(faceKey === 'front' || faceKey === 'left'),
         mold:moldHex, vgrad:true, corners:true,
-        perfTex: perfTex, perfXs: xs
+        perfTex: perfTex, perfXs: xs,
+        band: bandFaces.indexOf(faceKey) >= 0 ? { top:d.ih - bandRange(d).hi, h:BAND_MM,
+                skip: perfSlots.filter(function(s){ return s.face === faceKey && s.col >= 0; })
+                               .map(function(s){ var L = slotRect(d, faceKey, s.col); return L ? [L.x, L.x + L.w] : null; })
+                               .filter(Boolean) } : null
       };
       o.doors = doorsOn(d, faceKey).map(function(dq){
         return { x: doorTexX(d, faceKey, dq.p, dq.w), w: dq.w, h: doorH(d, dq.dr), hinge: dq.dr.hinge,
@@ -3290,6 +3359,15 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
       lightCfg.cct = btn.dataset.c; paintLightBar(); scheduleInside(false);
     });
     document.getElementById('hint').textContent = hintText();
+    document.getElementById('band-on').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-v]'); if (!b) return;
+      bandFaces = (b.dataset.v === 'on') ? BAND_ALL.slice() : [];
+      refresh();
+    });
+    document.getElementById('band-pos').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-v]'); if (!b) return;
+      bandPos = b.dataset.v; refresh();
+    });
     document.getElementById('perf-tap').addEventListener('click', function(){
       tapPlace = !tapPlace;
       this.classList.toggle('on', tapPlace);
@@ -3412,6 +3490,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
       d.b.name + ' · ' + fmt(d.W)+' × '+fmt(d.D)+' × '+fmt(d.H) + '  (내경 '+fmt(d.iw)+' × '+fmt(d.id)+')'
       + (LOCK ? (roomOn ? '  · 통로에 따라 자동' : '  · 크기 고정') : '');
     document.getElementById('perf-label').textContent = perfLabel();
+    paintBand(d);
     paintDoorBar(d);
     paintWinBar(d);
     if (typeof paintQuote === 'function') paintQuote(d);
@@ -3722,6 +3801,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
     L.push('· 평수: ' + py.toFixed(1) + '평 (바깥 기준)');
     L.push('· 마감: 아트보드 ' + PALETTE.wall[active.wall].name + ' · 마루 ' + PALETTE.floor[active.floor].name
            + ' · 몰딩 ' + PALETTE.molding[active.molding].name);
+    L.push('· 라인형 가로 띠: ' + (bandFaces.length ? '넣음 (기본) · ' + PALETTE.perf[active.perf].name : '뺌'));
     L.push('· 타공판: ' + (perfSlots.length ? PALETTE.perf[active.perf].name + ' ' + perfSlots.length + '장' : '없음'));
     var nd = doors.filter(function(x){ return x.face !== 'none'; });
     L.push('· 문: ' + (nd.length ? nd.length + '개 (' + nd.map(function(x){ return x.w; }).join('·') + 'mm)' : '없음'));

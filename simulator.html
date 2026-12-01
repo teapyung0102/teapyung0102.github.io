@@ -76,7 +76,7 @@
   .perfbar{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; font-size:12px;
             color:var(--text-secondary);
             background:var(--surface); border:0.5px solid var(--border); border-radius:10px; padding:.5rem .7rem; }
-  .perfbar #perf-label{ flex:1 1 100%; order:2; line-height:1.45; }
+  .perfbar #perf-label{ flex:1 1 100%; order:2; line-height:1.45; word-break:keep-all; }
   .perfbar .pcount{ order:1; display:flex; align-items:center; gap:6px; color:var(--text-primary);
                     font-size:12px; font-weight:500; }
   .perfbar .step{ display:flex; align-items:center; border:0.5px solid var(--border-strong);
@@ -657,7 +657,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
   var perfSlots = [];   // placed {face, col}
   var perfMax = 0;      // 고객이 넣은 타공판 장수 (타공판은 옵션: 기본 0장)
   var BAND_ALL = ['back','left','right','front'];
-  var bandFaces = BAND_ALL.slice();   // 라인형 가로 띠 — 기본 디자인(추가금 없음, 2026-11-29 사장님 시뮬레이터와 같게): 처음엔 모든 벽에 두른다
+  var bandFaces = BAND_ALL.slice();   // 라인형 가로 띠 — 기본 디자인(2026-11-29 사장님 시뮬레이터와 같게): 처음엔 모든 벽에 두른다. 손님 화면엔 가격·포함 얘기 안 씀
   var tapPlace = true;  // 3D를 탭해서 배치. 고객에게 보여줄 땐 꺼두면 안전
   // 문은 여러 개 둘 수 있다. door 는 문 탭에서 지금 고치고 있는 문.
   var doors = [ { face:'front', pos:null, w:805, h:1800, hinge:'r' } ];   // pos=null 이면 오른쪽 끝 · 문틀 높이 1800 고정
@@ -1739,7 +1739,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
     if (!bandFaces.length) return '가로 띠 없이 아트보드만 둘러요 · 다시 넣으려면 «넣기»';
     var r = bandRange(d);
     return '라인형 ' + BAND_LINES + '줄(약 ' + Math.round(BAND_MM/10) + 'cm)을 모든 벽에 둘러요 · 바닥에서 약 '
-         + Math.round(r.lo/10) + '~' + Math.round(r.hi/10) + 'cm · 기본 디자인이라 추가금이 없어요';
+         + Math.round(r.lo/10) + '~' + Math.round(r.hi/10) + 'cm';
   }
   function paintBand(d){
     var on = bandFaces.length > 0;
@@ -1751,7 +1751,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
   }
   function perfLabel(){
     if (!perfSlots.length) return tapPlace
-      ? '타공판은 옵션이에요 · 3D에서 벽을 ' + TAP + '하면 그 자리에 놓여요 (다시 ' + TAP + '하면 빠져요)'
+      ? '세로 타공판 없음'
       : '도면 탭에서 칸을 눌러 자리를 정하세요 · 3D에서 바로 놓으려면 «탭 배치»';
     var txt = perfSlots.map(function(s){
       var L = curDims ? slotRect(curDims, s.face, s.col) : null;
@@ -1760,7 +1760,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
       return FACE_KO[s.face] + ' ' + (s.col+1) + '번째'
            + (L && L.w < MODULE_MM - 1 ? '(' + fmt(L.w) + ' 재단)' : '');
     }).join(' · ');
-    return '타공판 ' + perfSlots.length + '장 (옵션) — ' + txt;
+    return '세로 타공판 ' + perfSlots.length + '장 — ' + txt;
   }
 
   function build(){
@@ -3801,8 +3801,8 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
     L.push('· 평수: ' + py.toFixed(1) + '평 (바깥 기준)');
     L.push('· 마감: 아트보드 ' + PALETTE.wall[active.wall].name + ' · 마루 ' + PALETTE.floor[active.floor].name
            + ' · 몰딩 ' + PALETTE.molding[active.molding].name);
-    L.push('· 라인형 가로 띠: ' + (bandFaces.length ? '넣음 (기본) · ' + PALETTE.perf[active.perf].name : '뺌'));
-    L.push('· 타공판: ' + (perfSlots.length ? PALETTE.perf[active.perf].name + ' ' + perfSlots.length + '장' : '없음'));
+    L.push('· 라인형 가로 띠: ' + (bandFaces.length ? '넣음 · ' + PALETTE.perf[active.perf].name : '뺌'));
+    L.push('· 세로 타공판: ' + (perfSlots.length ? PALETTE.perf[active.perf].name + ' ' + perfSlots.length + '장' : '없음'));
     var nd = doors.filter(function(x){ return x.face !== 'none'; });
     L.push('· 문: ' + (nd.length ? nd.length + '개 (' + nd.map(function(x){ return x.w; }).join('·') + 'mm)' : '없음'));
     L.push('· 창문: ' + (wins.length ? wins.length + '개 (' + wins.map(function(x){ return x.w + '×' + x.h; }).join('·') + ')' : '없음'));
@@ -4181,7 +4181,7 @@ var TEX = {"f1706": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYE
   var en=document.getElementById('lt-enote'); if(en) en.style.display='none';
   var pb=document.querySelector('.perfbar');
   if(pb){ var p=document.createElement('p'); p.className='perfnote';
-    p.innerHTML='<b>벽의 아트보드를 누르면 그 자리가 타공판으로 바뀌어요.</b> 타공판을 다시 누르면 빠져요. 타공판은 기본으로 들어가지 않는 옵션이라, 원하는 자리에 원하는 만큼 넣어 보세요.';
+    p.innerHTML='<b>벽의 아트보드를 누르면 그 자리에 세로 타공판이 들어가요.</b> 다시 누르면 빠져요. 라인형은 가로 띠로도, 세로로도 할 수 있으니 원하는 모양으로 넣어 보세요.';
     pb.parentNode.insertBefore(p, pb.nextSibling); }
   // 홈페이지 안에 넣었을 때 높이를 알려준다
   function tell(){ try{ parent.postMessage({ sbSimH: document.documentElement.scrollHeight }, '*'); }catch(e){} }

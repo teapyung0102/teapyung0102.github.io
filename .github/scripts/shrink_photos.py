@@ -21,3 +21,28 @@ for f in glob.glob('photos/**/*', recursive=True):
     else:
         im.convert('RGB').save(f, 'JPEG', quality=82, optimize=True, progressive=True)
     print('줄임:', f, im.size, os.path.getsize(f) // 1024, 'KB')
+
+# 시공사례 칸(photos/case*/)은 화면에 작게 나와서, 긴 변 1200px로 줄인 사본을 photos-s/ 에 따로 둔다.
+# 홈페이지는 사본이 있으면 사본을, 없으면 원본을 쓴다. 원본이 지워지면 사본도 지운다.
+SMALL = 1200
+for f in glob.glob('photos/case*/*'):
+    ext = os.path.splitext(f)[1].lower()
+    if ext not in ('.jpg', '.jpeg', '.png', '.webp'):
+        continue
+    out = os.path.join('photos-s', os.path.relpath(f, 'photos'))
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(f):
+        continue
+    im = ImageOps.exif_transpose(Image.open(f))
+    im.thumbnail((SMALL, SMALL), Image.LANCZOS)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if ext == '.png':
+        im.save(out, 'PNG', optimize=True)
+    elif ext == '.webp':
+        im.save(out, 'WEBP', quality=78)
+    else:
+        im.convert('RGB').save(out, 'JPEG', quality=78, optimize=True, progressive=True)
+    print('작은 사본:', out, im.size, os.path.getsize(out) // 1024, 'KB')
+for out in glob.glob('photos-s/**/*', recursive=True):
+    if os.path.isfile(out) and not os.path.exists(os.path.join('photos', os.path.relpath(out, 'photos-s'))):
+        os.remove(out)
+        print('사본 지움:', out)

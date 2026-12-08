@@ -102,9 +102,9 @@
 /* 메인(index.html)과 같은 색·글꼴·부품을 쓴다. 메인 디자인을 바꾸면 여기도 맞출 것 */
 :root{
   --night:#171A28; --night-2:#262A3C; --night-line:#4A4F66; --night-text:#F5F1EA; --night-sub:#C9C4BA; --night-mute:#8A8FA3;
-  --dawn:#E08A4A; --dawn-ink:#B4561F;
+  --dawn:#E08A4A; --dawn-ink:#A24D1C;
   --ground:#F5F1EA; --ground-2:#ECE6DB; --card:#FFFFFF; --line:#E3DCD0;
-  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#6A6C74;
+  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#64666D;
   --serif:'Noto Serif KR','Nanum Myeongjo',serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --gutter:16px;
@@ -186,7 +186,7 @@ section{padding-block:56px}
 .story-text h3{font-size:22px;line-height:1.4}
 .quote{padding:14px 16px;border-left:3px solid var(--dawn);background:var(--card);border-radius:0 10px 10px 0;font-size:15px;line-height:1.75;color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px}
-.links a{font-size:14px;font-weight:600;color:var(--dawn-ink)}
+.links a{font-size:14px;font-weight:600;color:var(--dawn-ink);padding-block:10px;margin-block:-10px}  /* 누르는 영역만 넓힘 */
 /* 이전 영상: 처음엔 썸네일만, 누르면 그 자리에서 유튜브 재생 (메인과 같은 부품) */
 .movie{margin-top:32px;max-width:760px}
 .movie-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px}
@@ -284,11 +284,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .case,.vid,.short{text-align:center}
 .cbtn{align-items:center;text-align:center}
 /* 아래 상담 칸(.ask): 제목·목록·버튼을 한 줄로 가운데에 (목록 글은 왼쪽 정렬된 채로 덩어리만 가운데) */
-.ask{justify-items:center;text-align:center}
+.ask{justify-items:center;text-align:center;grid-template-columns:minmax(0,1fr)}
 .ask > div{align-items:center;width:100%}
 .ask .checks{width:max-content;max-width:100%;text-align:left}
 .ask .btns{width:100%;max-width:440px}
-@media (min-width:720px){.ask{grid-template-columns:1fr;gap:28px}}
+@media (min-width:720px){.ask{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (min-width:720px){
   .more-btn{display:flex;width:max-content;margin-inline:auto}
   .case-links{justify-content:center}

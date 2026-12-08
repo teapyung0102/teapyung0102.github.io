@@ -22,7 +22,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photos
+          git add -A photos
+          if [ -d photos-s ]; then git add -A photos-s; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "사진 자동 줄이기"
           git push

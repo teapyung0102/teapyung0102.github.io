@@ -181,9 +181,9 @@
 <style>
 :root{
   --night:#171A28; --night-2:#262A3C; --night-line:#4A4F66; --night-text:#F5F1EA; --night-sub:#C9C4BA; --night-mute:#8A8FA3;
-  --dawn:#E08A4A; --dawn-ink:#B4561F;
+  --dawn:#E08A4A; --dawn-ink:#A24D1C;
   --ground:#F5F1EA; --ground-2:#ECE6DB; --card:#FFFFFF; --line:#E3DCD0;
-  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#6A6C74; --ph:#DCD4C6; --ph-text:#7E786C;
+  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#64666D; --ph:#DCD4C6; --ph-text:#7E786C;
   --serif:'Noto Serif KR','Nanum Myeongjo',serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --gutter:16px;
@@ -298,7 +298,7 @@ section{padding-block:56px}
 .cmp thead th{font-size:15px;font-weight:700;color:var(--ink-2);background:var(--ground)}
 .cmp tbody th{width:24%;text-align:left;padding-left:14px;font-size:15px;font-weight:600;color:var(--ink)}
 .cmp .ours{background:#FBF1E8}
-.cmp thead th.ours{background:var(--dawn);color:#fff}
+.cmp thead th.ours{background:var(--dawn);color:var(--night)}
 .cmp td.ours{box-shadow:inset 2px 0 0 var(--dawn),inset -2px 0 0 var(--dawn)}
 .cmp tbody tr:last-child td.ours{box-shadow:inset 2px 0 0 var(--dawn),inset -2px 0 0 var(--dawn),inset 0 -2px 0 var(--dawn)}
 .cmp .mk{display:block;margin:0 auto;width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -423,7 +423,7 @@ a.case:hover b{text-decoration:underline}
 .short:hover .play path:first-child,.short:focus-visible .play path:first-child{fill:#FF0000;fill-opacity:1}
 .short b{font-size:13px;line-height:1.45}
 /* 부스 이전 배너: 안양 이전 현장 사진 위에 한 줄 */
-.move-band{padding-block:56px;background:linear-gradient(rgba(23,26,40,.78),rgba(23,26,40,.78)),url(photos/case2/anyang-1.jpg) center/cover}
+.move-band{padding-block:56px;background:linear-gradient(rgba(23,26,40,.78),rgba(23,26,40,.78)),url(photos-s/case2/anyang-1.jpg) center/cover}  /* 어둡게 덮는 배경이라 줄인 사본으로 충분 */
 .move-band .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}   /* 짧은 제목+한 줄+버튼이라 가운데 */
 .move-band h2{font-family:var(--sans);font-size:clamp(26px,6vw,36px);line-height:1.3}
 .move-band p{color:var(--night-sub);font-size:15px;line-height:1.7}
@@ -469,7 +469,7 @@ a.case:hover b{text-decoration:underline}
 .notice{padding:16px 18px;background:#FBF1E8;border:1px solid #EFCFB4;border-radius:12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .notice b{color:var(--dawn-ink);font-size:14px}
 .notice strong{color:var(--ink)}
-.notice a{color:var(--dawn-ink);font-weight:600;font-size:14px}
+.notice a{color:var(--dawn-ink);font-weight:600;font-size:14px;align-self:flex-start;padding-block:10px;margin-block:-10px}  /* 누르는 영역만 넓힘 */
 .sim-slot{order:2;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:14px}
 .sim-slot h3{font-size:18px}
 .sim-frame{display:block;width:100%;height:1100px;border:0;border-radius:12px;background:#F3F4F3}
@@ -599,7 +599,7 @@ body{font-size:17px;line-height:1.7}
 <main id="top">
   <section class="hero dark">
     <!-- 로딩 중 빈칸 대신 첫 대표 사진을 바로 보여줌 (사진 목록을 불러오면 같은 사진부터 돌아감). hero 폴더 첫 사진이 바뀌면 여기도 -->
-    <div class="ph fader" data-photo="hero" aria-label="대표 시공 사진"><img src="photos/hero/20260129_190922(1).jpg" alt="" fetchpriority="high"></div>
+    <div class="ph fader" data-photo="hero" role="img" aria-label="대표 시공 사진"><img src="photos/hero/20260129_190922(1).jpg" alt="" fetchpriority="high"></div>
     <div class="wrap">
       <div class="hero-copy">
         <h1>새벽처럼 고요한 방음<br>새벽방음입니다<svg class="moon" viewBox="0 0 18.95 18.95" aria-hidden="true"><defs><linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F0A93B"/></linearGradient></defs><path fill="url(#moonG)" d="M5.53 0A10 10 0 1 0 18.95 13.41A9.7 9.7 0 0 1 5.53 0Z"/></svg></h1>
@@ -652,7 +652,7 @@ body{font-size:17px;line-height:1.7}
         <p>크기를 넣으면 예상 가격이 바로 나와요.</p>
       </div>
       <div class="sim-slot">
-        <iframe class="sim-frame" id="sim-frame" src="simulator.html?v=20261201-2" title="방음부스 미리보기" loading="lazy" allow="clipboard-write"></iframe>
+        <iframe class="sim-frame" id="sim-frame" data-src="simulator.html?v=20261201-2" title="방음부스 미리보기" allow="clipboard-write"></iframe>
         <!-- 사용법은 시뮬레이터 화면 안에 폰·PC 맞춰 이미 떠서 한 줄만 -->
         <div class="note sim-help">
           <p><span class="s">마감재는 많이 쓰는 것만 골라 두었어요.</span> <span class="s">더 다양한 마감재는 실측 때 확인할 수 있어요.</span> <span class="s">실제 크기·금액은 실측 후 확정돼요.</span></p>
@@ -972,6 +972,16 @@ document.querySelectorAll('.yt[data-yt]').forEach(function(b){
     var box=document.createElement('div'); box.className='yt'; box.appendChild(f); box._btn=b; b.replaceWith(box);
   });
 });
+// 시뮬레이터는 무거워서(폰에서 몇 초씩 바쁨) 칸 근처까지 내려왔을 때 켠다
+(function(){
+  var f=document.getElementById('sim-frame'); if(!f || !f.getAttribute('data-src')) return;
+  function go(){ if(!f.getAttribute('src')) f.src=f.getAttribute('data-src'); }
+  if(!('IntersectionObserver' in window) || location.hash==='#simulator') return go();
+  var io=new IntersectionObserver(function(es){
+    if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); go(); }
+  },{rootMargin:'600px 0px'});
+  io.observe(f);
+})();
 window.addEventListener('message',function(e){
   var f=document.getElementById('sim-frame');
   if(f && e.source===f.contentWindow && e.data && e.data.sbSimH){ f.style.height=Math.ceil(e.data.sbSimH)+'px'; }
@@ -984,18 +994,27 @@ window.addEventListener('message',function(e){
   function show(f, i, list){
     if(!list || !list.length) return;
     f.innerHTML=''; f.classList.add('has');
+    var isCase=!!f.closest('.cases');
     list.forEach(function(src,n){
       var d=document.createElement('div'); d.className='slide'+(n===0?' on':'');
-      var im=document.createElement('img'); im.src=src; im.alt=''; im.loading=(n===0?'eager':'lazy');
+      var im=document.createElement('img'); im.alt=''; im.decoding='async';
+      // 첫 장만 바로 받고(시공사례는 화면에 가까워지면), 나머지는 넘어가기 직전에 받는다
+      if(n===0){ im.loading=isCase?'lazy':'eager'; im.src=src; } else im.setAttribute('data-src', src);
       d.appendChild(im); f.appendChild(d);
     });
     if(list.length<2) return;
+    if(!isCase){ if(document.readyState==='complete') warm(f,1); else addEventListener('load',function(){ warm(f,1); }); }   // 시공사례는 화면에 보일 때
     if(f.closest('.cases')){ caseQ.push(f); startCases(); }   // 시공사례는 한 칸씩 차례로
     else setInterval(function(){ next(f); }, 4000);
   }
+  function warm(f,k){                                   // k번째 사진을 미리 받아 둔다
+    var s=f.querySelectorAll('.slide'), im=s.length && s[k%s.length].querySelector('img');
+    if(im && !im.getAttribute('src') && im.getAttribute('data-src')) im.src=im.getAttribute('data-src');
+  }
   function next(f){
     var s=f.querySelectorAll('.slide'), k=+(f.dataset.k||0);
-    s[k].classList.remove('on'); k=(k+1)%s.length; s[k].classList.add('on'); f.dataset.k=k;
+    s[k].classList.remove('on'); k=(k+1)%s.length; warm(f,k); s[k].classList.add('on'); f.dataset.k=k;
+    warm(f,k+1);
   }
   // 시공사례: 세 칸이 동시에 바뀌면 산만하니, 2.5초마다 한 칸씩만 바꾼다.
   // PC(세 칸)에서는 보이는 칸끼리 차례로, 폰(한 줄)에서는 화면 가운데 칸만 바뀐다.
@@ -1003,7 +1022,7 @@ window.addEventListener('message',function(e){
   function startCases(){
     if(!io && 'IntersectionObserver' in window){
       io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.intersectionRatio>=0.5) seen.add(e.target); else seen.delete(e.target); });
+        es.forEach(function(e){ if(e.intersectionRatio>=0.5){ seen.add(e.target); warm(e.target,1); } else seen.delete(e.target); });
       },{threshold:[0,0.5,1]});
     }
     var f=caseQ[caseQ.length-1]; if(io) io.observe(f); else seen.add(f);
@@ -1031,8 +1050,11 @@ window.addEventListener('message',function(e){
       else return;
       (map[key]=map[key]||[]).push(p);
     });
+    var have={}; paths.forEach(function(p){ have[p]=1; });
     faders.forEach(function(f,i){
       var list=(map[f.getAttribute('data-photo')]||[]).sort(function(a,b){ return a.localeCompare(b,undefined,{numeric:true}); });
+      // 시공사례 칸은 작게 나와서, 줄인 사본(photos-s/, 사진 자동 줄이기가 만듦)이 있으면 그걸 쓴다
+      if(f.closest('.cases')) list=list.map(function(p){ var sm='photos-s/'+p.slice(7); return have[sm]?sm:p; });
       show(f, i, list.map(function(p){ return p.split('/').map(encodeURIComponent).join('/'); }));
     });
   }

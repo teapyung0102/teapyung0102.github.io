@@ -63,9 +63,9 @@
 /* 메인(index.html)과 같은 색·글꼴·부품을 쓴다. 메인 디자인을 바꾸면 여기도 맞출 것 */
 :root{
   --night:#171A28; --night-2:#262A3C; --night-line:#4A4F66; --night-text:#F5F1EA; --night-sub:#C9C4BA; --night-mute:#8A8FA3;
-  --dawn:#E08A4A; --dawn-ink:#B4561F;
+  --dawn:#E08A4A; --dawn-ink:#A24D1C;
   --ground:#F5F1EA; --ground-2:#ECE6DB; --card:#FFFFFF; --line:#E3DCD0;
-  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#6A6C74;
+  --ink:#1C1E26; --ink-2:#4A4C55; --ink-3:#64666D;
   --serif:'Noto Serif KR','Nanum Myeongjo',serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --gutter:16px;
@@ -147,7 +147,7 @@ section{padding-block:56px}
 .story-text h3{font-size:22px;line-height:1.4}
 .quote{padding:14px 16px;border-left:3px solid var(--dawn);background:var(--card);border-radius:0 10px 10px 0;font-size:15px;line-height:1.75;color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px}
-.links a{font-size:14px;font-weight:600;color:var(--dawn-ink)}
+.links a{font-size:14px;font-weight:600;color:var(--dawn-ink);padding-block:10px;margin-block:-10px}  /* 누르는 영역만 넓힘 */
 .mini{margin-top:32px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:8px}
 .mini h3{font-size:18px}
 .mini p{font-size:15px;line-height:1.75;color:var(--ink-2)}
@@ -253,8 +253,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .specs{margin-top:16px;display:grid;gap:4px;font-size:14px;color:var(--ink-2)}
 .specs b{color:var(--ink);font-weight:600;margin-right:6px}
 .swatch-group{display:flex;flex-direction:column;gap:12px}
-.swatch-group h4{margin:0;font-size:15px}
-.swatch-group h4 small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:4px}
+.swatch-group h3{margin:0;font-size:15px}
+.swatch-group h3 small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:4px}
 .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:-.03em;color:var(--ink-2);text-align:center}
 .sw i{display:block;width:100%;max-width:72px;aspect-ratio:1;border-radius:12px;border:1px solid #D6CFC2}
@@ -262,7 +262,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:359px){.sw{font-size:11px}}
 .colors{display:grid;gap:28px}
 .price-sec .more{margin-top:20px;font-size:14px;color:var(--ink-2)}
-.price-sec .more a{color:var(--dawn-ink);font-weight:600}
+.price-sec .more a{color:var(--dawn-ink);font-weight:600;padding-block:10px}
 .extra{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .extra li{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .extra b{display:block;color:var(--ink);font-size:16px}
@@ -290,11 +290,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .case,.vid,.short{text-align:center}
 .cbtn{align-items:center;text-align:center}
 /* 아래 상담 칸(.ask): 제목·목록·버튼을 한 줄로 가운데에 (목록 글은 왼쪽 정렬된 채로 덩어리만 가운데) */
-.ask{justify-items:center;text-align:center}
+.ask{justify-items:center;text-align:center;grid-template-columns:minmax(0,1fr)}
 .ask > div{align-items:center;width:100%}
 .ask .checks{width:max-content;max-width:100%;text-align:left}
 .ask .btns{width:100%;max-width:440px}
-@media (min-width:720px){.ask{grid-template-columns:1fr;gap:28px}}
+@media (min-width:720px){.ask{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (min-width:720px){
   .more-btn{display:flex;width:max-content;margin-inline:auto}
   .case-links{justify-content:center}
@@ -458,7 +458,7 @@ body{font-size:17px;line-height:1.7}
       </div>
       <div class="colors">
         <div class="swatch-group full">
-          <h4>벽·천장 마감 (아트보드)<small>11색</small></h4>
+          <h3>벽·천장 마감 (아트보드)<small>11색</small></h3>
           <div class="swatches">
             <div class="sw"><i style="background:#E9DFCF"></i>연베이지</div>
             <div class="sw"><i style="background:#CDB89A"></i>진베이지</div>
@@ -474,7 +474,7 @@ body{font-size:17px;line-height:1.7}
           </div>
         </div>
         <div class="swatch-group half">
-          <h4>바닥 (라솔라 강화마루)<small>4색</small></h4>
+          <h3>바닥 (라솔라 강화마루)<small>4색</small></h3>
           <div class="swatches">
             <div class="sw wide"><i style="background:#C89F6E"></i>멜로우오크</div>
             <div class="sw wide"><i style="background:#A9A39A"></i>윈터그레이오크</div>
@@ -483,7 +483,7 @@ body{font-size:17px;line-height:1.7}
           </div>
         </div>
         <div class="swatch-group half">
-          <h4>몰딩<small>3색</small></h4>
+          <h3>몰딩<small>3색</small></h3>
           <div class="swatches">
             <div class="sw wide"><i style="background:#F8F8F6"></i>유광백색</div>
             <div class="sw wide"><i style="background:#B9814A"></i>메이플</div>

@@ -14,15 +14,22 @@
 - 모바일·PC 모두에서 문장 끝 1~2글자(예: "지.", "요.")만 다음 줄로 튀어나오면 안 됨.
 - 문구를 바꾸거나 레이아웃을 건드리면 반드시 검사하고, 걸리면 알아서 폰트 크기·줄나눔을 조정할 것.
 - 검사: `NODE_PATH=$(npm root -g) node .claude/check-orphans.js`
-  (360~1440px 폭에서 마지막 줄이 2글자 이하인 곳을 출력. `H4. ... 4색/3색`은 작은 글씨 배지라 무시해도 됨)
+  (360~1440px 폭에서 마지막 줄이 2글자 이하인 곳을 출력. `H3. ... 4색/3색`은 작은 글씨 배지라 무시해도 됨)
 - 기본 장치: body에 `word-break:keep-all`(단어 중간에서 안 끊김), 본문에 `text-wrap:pretty`.
 
 ## 사진
 - `photos/[칸이름]/` 폴더에 아무 이름으로 올리면 자동으로 뜸 (hero, case1~3). 시공사례는 최신순 3개만: case1이 가장 최신. 부스 카드(single·supersingle·double)는 사진 칸을 뺐음 — 폴더 사진은 화면에 안 나옴.
 - 로딩 중 안내 글씨("[대표 사진]" 등)는 없앰(2026-10-18). 첫 화면은 hero 폴더 첫 사진(20260129_190922(1).jpg)을 index.html에 바로 넣어 둠 — hero 첫 사진이 바뀌면 그 img 주소도 바꿀 것.
 - 큰 사진은 `.github/workflows/shrink-photos.yml`이 main에 올라올 때 자동으로 긴 변 1920px로 줄임.
+  시공사례(photos/case*/)는 같은 스크립트가 긴 변 1200 사본을 `photos-s/`에 만듦 — 메인 시공사례 칸·이전 배너 배경이 사본을 씀(없으면 원본).
+  첫 화면·시공사례 사진은 한 장씩 차례로 받음(넘어가기 직전에 다음 장). 메인 시뮬레이터 iframe은 data-src로 두고 칸 600px 앞까지 내려오면 켬.
   사진을 직접 넣을 때도 `python3 .github/scripts/shrink_photos.py`로 줄여서 올릴 것.
 - 사진이 기울거나 벽이 휘청여 보이면 `pip install opencv-python-headless && python3 .github/scripts/straighten_photos.py photos/폴더/*.jpg` (세로선이 모두 평행하게 원근을 맞추고 빈 테두리만 자름, 색 보정 없음). 렌즈 휨 펴기는 폰이 이미 해 둬서 하면 오히려 휨 — 하지 말 것. 결과는 눈으로 확인할 것.
+
+## 점검 (2026-12-08, 사장님 요청으로 전체 점검 후 고침)
+- 글자 대비 기준 4.5 이상: 주황 글씨 `--dawn-ink` #A24D1C, 회색 `--ink-3` #64666D(세 페이지·link). 비교표 '새벽방음' 머리칸 글씨는 남색(주황 바탕에 흰 글씨 X).
+- 상담 칸(.ask) 격자는 minmax(0,1fr) — 긴 목록 줄 때문에 폰에서 옆으로 밀리지 않게. 작은 글씨 링크는 padding으로 누르는 영역만 넓힘.
+- 확인 방법: Lighthouse(`npx lighthouse 주소 --form-factor=mobile`)와 줄바꿈 검사. 제목 단계는 h2 다음 h3(건너뛰지 않기).
 
 ## 검색 등록
 - 도메인: https://saebyeok0711.co.kr (CNAME 파일). `robots.txt`, `sitemap.xml` 있음 — 내용을 크게 바꾸면 sitemap의 lastmod 날짜도 갱신.

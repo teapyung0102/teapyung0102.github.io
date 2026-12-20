@@ -238,7 +238,8 @@ def render(reviews, root=ROOT, write_link=None):
 
 def apply(index_path, block):
     src = open(index_path, encoding='utf-8').read()
-    src = re.sub(r'\n?[ \t]*' + re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '\n', src, flags=re.S)
+    # 넣을 때 '  칸\n\n' 을 붙였으니 뺄 때도 그만큼만 뺀다 (0개로 돌리면 원래 파일과 똑같아짐)
+    src = re.sub(r'[ \t]*' + re.escape(START) + r'.*?' + re.escape(END) + r'\n\n', '', src, flags=re.S)
     if block:
         anchor = '  <!-- 부스 이전 배너'
         if anchor not in src:

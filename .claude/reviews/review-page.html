@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>새벽방음 | 후기 남기기</title>
+<meta name="description" content="새벽방음 부스를 쓰고 계신가요? 부스 사진과 짧은 후기를 카카오톡이나 문자로 보내 주세요.">
+<!-- 후기 받는 페이지 (2026-12-20 준비). 켤 때 review/index.html 로 복사 → saebyeok0711.co.kr/review
+     시공을 마친 손님께만 보내는 링크라 검색엔진에는 올리지 않음(noindex, sitemap에도 안 넣음) -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://saebyeok0711.co.kr/review/">
+<meta name="theme-color" content="#171A28">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새벽방음">
+<meta property="og:title" content="새벽방음 | 후기 남기기">
+<meta property="og:description" content="부스 사진과 짧은 후기를 보내 주세요. 확인 후 홈페이지 '고객 후기'에 올려 드려요.">
+<meta property="og:url" content="https://saebyeok0711.co.kr/review/">
+<meta property="og:image" content="https://saebyeok0711.co.kr/og.jpg?v=20261123">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&text=%EC%83%88%EB%B2%BD%EB%B0%A9%EC%9D%8C&display=swap">
+<style>
+:root{
+  --night:#171A28; --night-2:#262A3C; --night-line:#4A4F66; --night-text:#F5F1EA; --night-sub:#C9C4BA; --night-mute:#8A8FA3;
+  --dawn:#E08A4A; --dawn-ink:#A24D1C; --ink:#1C1E26;
+  --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --gutter:16px;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--night-text);font-family:var(--sans);font-size:17px;line-height:1.7;
+  -webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;
+  background:radial-gradient(120% 55% at 50% 0%,rgba(224,138,74,.20),rgba(224,138,74,0) 65%),var(--night)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:14px}
+h1,h2,p,ol{margin:0}
+p,li{text-wrap:pretty}
+.wrap{max-width:460px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top,0px)) var(--gutter) calc(40px + env(safe-area-inset-bottom,0px))}
+
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:28px}
+.mark{width:64px;height:64px;border-radius:50%;border:4px solid var(--dawn);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:8px}
+.mark i{width:32px;height:16px;background:var(--dawn);border-radius:16px 16px 0 0}
+.logo{font-family:var(--serif);font-weight:900;font-size:18px;letter-spacing:-.01em;color:var(--night-sub)}
+h1{font-size:28px;font-weight:800;line-height:1.35;letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:16px;color:var(--night-sub);text-wrap:balance}
+.lead .s{display:inline-block}  /* 문장 단위로만 줄바꿈 */
+
+/* 보내 주실 것 3가지 */
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{position:relative;padding:16px 18px 16px 58px;border-radius:16px;background:var(--night-2);border:1px solid var(--night-line);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--dawn);color:var(--ink);
+  font-size:15px;font-weight:800;line-height:26px;text-align:center}
+.steps b{display:block;font-size:17px;line-height:1.5}
+.steps span{display:block;margin-top:4px;font-size:15px;line-height:1.65;color:var(--night-sub)}
+
+/* 버튼 */
+.send{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;padding:12px 18px;border-radius:16px;
+  border:1px solid var(--night-line);background:var(--night-2);color:var(--night-text);font:inherit;font-size:17px;font-weight:700;line-height:1.35;cursor:pointer;
+  transition:transform .12s,border-color .12s,background .12s}
+.btn small{font-size:14px;font-weight:500;color:var(--night-sub)}
+.btn:hover{border-color:var(--dawn)}
+.btn:active{transform:scale(.98)}
+.btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.btn.kakao small{color:#3A3A3A}
+.done{min-height:1.7em;text-align:center;font-size:14px;color:var(--dawn)}
+
+/* 양식 (복사가 안 되는 폰에서는 길게 눌러 직접 복사) */
+.form{margin-top:8px;padding:16px 18px;border-radius:16px;border:1px dashed var(--night-line);font-size:15px;line-height:1.8;color:var(--night-sub);white-space:pre-line;
+  -webkit-user-select:all;user-select:all}
+.form-t{margin-top:28px;font-size:14px;font-weight:600;color:var(--night-mute);text-align:center}
+
+.note{margin-top:24px;font-size:14px;line-height:1.7;color:var(--night-sub);text-align:center;text-wrap:balance}
+
+footer{margin-top:36px;text-align:center;font-size:13px;line-height:1.7;color:var(--night-mute)}
+footer .logo{font-size:15px;color:var(--night-sub);margin-bottom:2px}
+footer a{display:inline-block;padding-block:10px;margin-block:-10px;color:var(--night-sub)}
+</style>
+<!-- 방문자 수 (구글 애널리틱스). GA_ID에 측정 ID(G-로 시작)를 넣으면 세기 시작함. 메인·price·move·link 와 같이 고칠 것. -->
+<script>
+(function(){
+  var GA_ID='';
+  function toggle(){
+    try{
+      if(location.hash==='#nocount'){localStorage.setItem('sb-nocount','1');alert('이 브라우저에서 들어온 방문은 이제 방문자 수에 안 들어가요.');}
+      else if(location.hash==='#count'){localStorage.removeItem('sb-nocount');alert('이 브라우저 방문도 다시 방문자 수에 들어가요.');}
+      else return;
+      history.replaceState(null,'',location.pathname+location.search);
+    }catch(e){}
+  }
+  toggle();addEventListener('hashchange',toggle);
+  var off=false;
+  try{off=localStorage.getItem('sb-nocount')==='1';}catch(e){}
+  if(!GA_ID||off)return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());gtag('config',GA_ID);
+})();
+</script>
+</head>
+<body>
+<main class="wrap">
+  <header class="profile">
+    <span class="mark" aria-hidden="true"><i></i></span>
+    <div class="logo">새벽방음</div>
+    <h1>부스는 잘 쓰고 계신가요?</h1>
+    <p class="lead"><span class="s">사진과 짧은 후기를 보내 주세요.</span> <span class="s">확인하고 홈페이지 '고객 후기'에 올려 드려요.</span></p>
+  </header>
+
+  <ol class="steps">
+    <li><b>부스 사진 1~5장</b><span>부스 전체가 보이는 사진이나 안에서 쓰시는 모습이면 좋아요. 얼굴·집 안이 보이는 부분은 가려서 올려요.</span></li>
+    <li><b>짧은 후기</b><span>방음은 어떤지, 쓰면서 좋은 점, 시공 때 기억나는 것. 한두 줄이어도 괜찮아요.</span></li>
+    <li><b>홈페이지에 보일 이름</b><span>'김○○ 님'처럼 성만 보이게 올려요. 원하시는 닉네임이 있으면 적어 주세요.</span></li>
+  </ol>
+
+  <div class="send">
+    <button type="button" class="btn kakao" id="go-kakao">카카오톡으로 보내기<small>양식이 복사되고 새벽방음 채팅이 열려요</small></button>
+    <a class="btn" id="go-sms" href="sms:01041894529">문자로 보내기<small>010-4189-4529</small></a>
+  </div>
+  <p class="done" id="done" role="status"></p>
+
+  <p class="form-t">이 양식에 맞춰 보내 주세요</p>
+  <p class="form" id="form">[새벽방음 후기]
+· 홈페이지에 보일 이름:
+· 후기:
+
+(부스 사진 1~5장을 함께 보내 주세요)</p>
+
+  <p class="note">홈페이지에 올려도 괜찮은 사진과 글만 보내 주세요. 나중에 내려 달라고 하시면 바로 내려 드려요.</p>
+
+  <footer>
+    <div class="logo">새벽방음</div>
+    <div>대표 정태평 · 본사 경기도 안산시 단원구 화랑로 170</div>
+    <div><a href="../">홈페이지로 가기 →</a></div>
+  </footer>
+</main>
+<script>
+(function(){
+  var KAKAO='https://pf.kakao.com/_TGWFX/chat';
+  var text=document.getElementById('form').textContent.trim();
+  var done=document.getElementById('done');
+  // 카톡: 채팅창에 글을 미리 넣을 수 없어서, 양식을 복사해 두고 채팅을 연다
+  document.getElementById('go-kakao').addEventListener('click',function(){
+    function open(){ setTimeout(function(){ location.href=KAKAO; },700); }
+    function ok(){ done.textContent='양식이 복사됐어요. 채팅창을 길게 눌러 붙여 넣어 주세요.'; open(); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok,function(){ fallback()?ok():(done.textContent='',open()); }); }
+    else if(fallback()) ok(); else open();
+  });
+  function fallback(){
+    try{ var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(t); t.select(); var r=document.execCommand('copy'); t.remove(); return r; }catch(e){ return false; }
+  }
+  // 문자: 아이폰은 &body=, 안드로이드는 ?body= — '?&body='는 둘 다 알아들음
+  document.getElementById('go-sms').href='sms:01041894529?&body='+encodeURIComponent(text);
+})();
+</script>
+</body>
+</html>

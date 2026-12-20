@@ -22,10 +22,10 @@ for f in glob.glob('photos/**/*', recursive=True):
         im.convert('RGB').save(f, 'JPEG', quality=82, optimize=True, progressive=True)
     print('줄임:', f, im.size, os.path.getsize(f) // 1024, 'KB')
 
-# 시공사례 칸(photos/case*/)은 화면에 작게 나와서, 긴 변 1200px로 줄인 사본을 photos-s/ 에 따로 둔다.
+# 시공사례 칸(photos/case*/)과 고객 후기 카드(photos/review/*/)는 화면에 작게 나와서, 긴 변 1200px로 줄인 사본을 photos-s/ 에 따로 둔다.
 # 홈페이지는 사본이 있으면 사본을, 없으면 원본을 쓴다. 원본이 지워지면 사본도 지운다.
 SMALL = 1200
-for f in glob.glob('photos/case*/*'):
+for f in glob.glob('photos/case*/*') + glob.glob('photos/review/*/*'):
     ext = os.path.splitext(f)[1].lower()
     if ext not in ('.jpg', '.jpeg', '.png', '.webp'):
         continue
